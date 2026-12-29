@@ -162,7 +162,8 @@ function createFallingImage() {
   item.classList.add("falling-item");
 
   item.style.left = Math.random() * Math.max(50, window.innerWidth - 60) + "px";
-  item.style.width = (45 + Math.random() * 25) + "px";
+  item.style.width = const alapMeret = 45 + Math.random() * 25;
+  item.style.width = (item.src.includes("beer.png") ? alapMeret * 2 : alapMeret) + "px";
   document.body.appendChild(item);
 
   const fallDuration = 5000 + Math.random() * 4000;
