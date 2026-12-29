@@ -3,127 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
 <title>Boldog Új Évet! 🥂</title>
-
 <style>
 * { margin: 0; padding: 0; }
-
-html, body {
-  height: 100%;
-  background-color: black;
-  color: white;
-  font-family: 'Noto Sans SC', sans-serif;
-  text-align: center;
-  overflow-x: hidden;
-}
-
-h1 {
-  margin-top: 45px;
-  font-size: 32px;
-  color: #ffd700;
-  text-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
-}
-
-.uj-evi-szoveg {
-  font-size: 18px;
-  margin: 12px auto 25px auto;
-  max-width: 500px;
-  padding: 0 15px;
-  line-height: 1.5;
-  color: #fff8dc;
-}
-
-.fo-kep {
-  width: 300px;
-  border-radius: 10px;
-  margin-bottom: 20px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-}
-
-#Ajka {
-  font-size: 22px;
-  font-weight: bold;
-  margin: 15px 0;
-  letter-spacing: 1px;
-}
-
-.snowflake {
-  position: fixed;
-  top: -30px;
-  color: white;
-  font-size: 12px;
-  pointer-events: none;
-  user-select: none;
-  opacity: 0.85;
-  z-index: 40;
-}
-
-.falling-item {
-  position: fixed;
-  top: -120px;
-  width: 55px;
-  height: auto;
-  pointer-events: none;
-  user-select: none;
-  z-index: 60;
-}
-
-#sparkleButton {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 9999;
-  background: linear-gradient(45deg,#ffb347,#ffcc33);
-  color: #222;
-  border: none;
-  padding: 10px 14px;
-  border-radius: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
-}
-
-#sparkleCanvas {
-  position: fixed;
-  left: 0; top: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 9998;
-  pointer-events: none;
-}
+html, body { height: 100%; background-color: black; color: white; font-family: sans-serif; text-align: center; overflow-x: hidden; }
+h1 { margin-top: 45px; font-size: 32px; color: #ffd700; text-shadow: 0 0 12px rgba(255, 215, 0, 0.7); }
+.uj-evi-szoveg { font-size: 18px; margin: 12px auto 25px auto; max-width: 500px; padding: 0 15px; line-height: 1.5; color: #fff8dc; }
+.fo-kep { width: 300px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); }
+#Ajka { font-size: 22px; font-weight: bold; margin: 15px 0; letter-spacing: 1px; }
+.snowflake { position: fixed; top: -30px; color: white; font-size: 12px; pointer-events: none; user-select: none; opacity: 0.85; z-index: 40; }
+.falling-item { position: fixed; top: -180px; height: auto; pointer-events: none; user-select: none; z-index: 60; }
+#sparkleButton { position: fixed; right: 20px; bottom: 20px; z-index: 9999; background: linear-gradient(45deg,#ffb347,#ffcc33); color: #222; border: none; padding: 10px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
+#musicButton { position: fixed; left: 20px; bottom: 20px; z-index: 9999; background: linear-gradient(45deg,#ff6b6b,#ff8e53); color: white; border: none; padding: 10px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
+#sparkleCanvas { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 9998; pointer-events: none; }
 </style>
-
 </head>
 <body>
 
 <h1>🎄 Boldog Új Évet! 🥂🎄</h1>
 <p class="uj-evi-szoveg">Egészségben, békében és örömökben gazdag boldog új esztendőt kívánunk!</p>
-
 <img class="fo-kep" src="boroshordo.png" alt="Újévi boroshordó">
-
 <div id="Ajka">--:--:--</div>
 
+<audio id="bgMusic" src="babam.mp3" loop></audio>
+<button id="musicButton">Zene indítása 🎵</button>
 <button id="sparkleButton">Gyújtsd meg a csillagszórót ✨</button>
 <canvas id="sparkleCanvas"></canvas>
 
 <script>
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicButton');
+
+musicBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (bgMusic.paused) {
+    bgMusic.play();
+    musicBtn.textContent = "Zene szüneteltetése ⏸️";
+  } else {
+    bgMusic.pause();
+    musicBtn.textContent = "Zene indítása 🎵";
+  }
+});
+
 function ajkaClock() {
-  const date = new Date(); 
+  const date = new Date();
   let hours = date.getHours();
   let minutes = date.getMinutes();
   let seconds = date.getSeconds();
-
   if (hours < 10) hours = '0' + hours;
   if (minutes < 10) minutes = '0' + minutes;
   if (seconds < 10) seconds = '0' + seconds;
-
-  const ajka = 'Nyárád ' + hours + ':' + minutes + ':' + seconds;
   document.body.style.background = '#' + hours + minutes + seconds;
-  document.getElementById('Ajka').innerHTML = ajka;
-
+  document.getElementById('Ajka').innerHTML = 'Nyárád ' + hours + ':' + minutes + ':' + seconds;
   setTimeout(ajkaClock, 1000);
 }
 ajkaClock();
@@ -135,58 +66,48 @@ function createSnowflake() {
   snowflake.style.left = Math.random() * window.innerWidth + "px";
   snowflake.style.fontSize = (12 + Math.random() * 18) + "px";
   document.body.appendChild(snowflake);
-
   const fallDuration = 4000 + Math.random() * 6000;
   let start = Date.now();
-
   function fall() {
-    const elapsed = Date.now() - start;
-    const progress = elapsed / fallDuration;
+    const progress = (Date.now() - start) / fallDuration;
     snowflake.style.top = progress * (window.innerHeight + 30) + "px";
     snowflake.style.transform = `translateX(${Math.sin(progress * 5) * 20}px)`;
-
-    if (progress < 1) {
-      requestAnimationFrame(fall);
-    } else {
-      snowflake.remove();
-    }
+    if (progress < 1) requestAnimationFrame(fall);
+    else snowflake.remove();
   }
   fall();
 }
 setInterval(createSnowflake, 220);
 
 function createFallingImage() {
-  const images = ["image_a.png", "beer.png"];
+  const targyak = [
+    { fajl: "image_a.png", min: 55,  max: 80  },
+    { fajl: "pipacs.png",  min: 95,  max: 135 },
+    { fajl: "beer.png",    min: 160, max: 220 },
+    { fajl: "sor.png",     min: 140, max: 190 }
+  ];
+  const valasztott = targyak[Math.floor(Math.random() * targyak.length)];
   const item = document.createElement("img");
-  item.src = images[Math.floor(Math.random() * images.length)];
+  item.src = valasztott.fajl;
   item.classList.add("falling-item");
-
-  item.style.left = Math.random() * Math.max(50, window.innerWidth - 60) + "px";
-  const alapMeret = 45 + Math.random() * 25;
-  item.style.width = (item.src.includes("beer.png") ? alapMeret * 2 : alapMeret) + "px";
+  item.style.left = Math.random() * Math.max(50, window.innerWidth - 150) + "px";
+  item.style.width = (valasztott.min + Math.random() * (valasztott.max - valasztott.min)) + "px";
   document.body.appendChild(item);
 
   const fallDuration = 5000 + Math.random() * 4000;
   const spinDirection = Math.random() < 0.5 ? 1 : -1;
   let start = Date.now();
-
   function fall() {
-    const elapsed = Date.now() - start;
-    const progress = elapsed / fallDuration;
-    item.style.top = (-120 + progress * (window.innerHeight + 240)) + "px";
+    const progress = (Date.now() - start) / fallDuration;
+    item.style.top = (-180 + progress * (window.innerHeight + 360)) + "px";
     const sway = Math.sin(progress * 4) * 25;
-    const rotate = progress * 360 * spinDirection;
+    const rotate = progress * 90 * spinDirection;
     item.style.transform = `translateX(${sway}px) rotate(${rotate}deg)`;
-
-    if (progress < 1) {
-      requestAnimationFrame(fall);
-    } else {
-      item.remove();
-    }
+    if (progress < 1) requestAnimationFrame(fall);
+    else item.remove();
   }
   fall();
 }
-
 createFallingImage();
 setTimeout(createFallingImage, 500);
 setTimeout(createFallingImage, 1000);
@@ -194,30 +115,14 @@ setInterval(createFallingImage, 1500);
 
 function createLights() {
   const lightsContainer = document.createElement("div");
-  lightsContainer.style.position = "fixed";
-  lightsContainer.style.top = "0";
-  lightsContainer.style.left = "0";
-  lightsContainer.style.width = "100%";
-  lightsContainer.style.display = "flex";
-  lightsContainer.style.justifyContent = "space-around";
-  lightsContainer.style.pointerEvents = "none";
-  lightsContainer.style.padding = "10px 0";
+  lightsContainer.style.cssText = "position:fixed;top:0;left:0;width:100%;display:flex;justify-content:space-around;pointer-events:none;padding:10px 0;";
   document.body.appendChild(lightsContainer);
-
   const colors = ["red", "yellow", "green", "blue", "orange", "purple"];
-
   for (let i = 0; i < 25; i++) {
     const bulb = document.createElement("div");
-    bulb.style.width = "12px";
-    bulb.style.height = "20px";
-    bulb.style.borderRadius = "50%";
-    bulb.style.background = colors[Math.floor(Math.random() * colors.length)];
-    bulb.style.opacity = "0.6";
+    bulb.style.cssText = `width:12px;height:20px;border-radius:50%;background:${colors[Math.floor(Math.random() * colors.length)]};opacity:0.6;`;
     lightsContainer.appendChild(bulb);
-
-    setInterval(() => {
-      bulb.style.opacity = Math.random() > 0.5 ? "1" : "0.3";
-    }, 500 + Math.random() * 500);
+    setInterval(() => { bulb.style.opacity = Math.random() > 0.5 ? "1" : "0.3"; }, 500 + Math.random() * 500);
   }
 }
 createLights();
@@ -239,8 +144,7 @@ createLights();
 
   class Spark {
     constructor(x, y) {
-      this.x = x;
-      this.y = y;
+      this.x = x; this.y = y;
       const speed = 1 + Math.random() * 3;
       const angle = -Math.PI/2 + (Math.random() - 0.5) * Math.PI/3;
       this.vx = Math.cos(angle) * speed;
@@ -255,10 +159,8 @@ createLights();
     update(dt) {
       this.age += dt;
       this.vy += 0.0025 * dt;
-      this.vx *= 0.999;
-      this.vy *= 0.999;
-      this.x += this.vx * dt/16;
-      this.y += this.vy * dt/16;
+      this.vx *= 0.999; this.vy *= 0.999;
+      this.x += this.vx * dt/16; this.y += this.vy * dt/16;
       this.alpha = Math.max(0, 1 - this.age / this.life);
       this.size *= 0.999;
     }
@@ -267,38 +169,31 @@ createLights();
       ctx.globalAlpha = this.alpha;
       const [r,g,b] = this.color;
       ctx.fillStyle = `rgba(${r},${g},${b},${0.12*this.alpha})`;
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size*3, 0, Math.PI*2);
-      ctx.fill();
-
+      ctx.beginPath(); ctx.arc(this.x, this.y, this.size*3, 0, Math.PI*2); ctx.fill();
       ctx.fillStyle = `rgba(${r},${g},${b},${this.alpha})`;
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI*2); ctx.fill();
       ctx.restore();
     }
-    isDead() {
-      return this.age >= this.life || this.alpha <= 0.02 || this.y > window.innerHeight + 20;
-    }
+    isDead() { return this.age >= this.life || this.alpha <= 0.02 || this.y > window.innerHeight + 20; }
   }
 
-  let sparks = [];
-  let emitting = false;
-  let lastTime = performance.now();
-  let emitterX = window.innerWidth - 100;
-  let emitterY = window.innerHeight - 120;
+  let sparks = [], emitting = false, lastTime = performance.now();
+  let emitterX = window.innerWidth - 100, emitterY = window.innerHeight - 120;
 
   btn.addEventListener('click', () => {
     const rect = btn.getBoundingClientRect();
     emitterX = rect.left + rect.width/2;
     emitterY = rect.top + rect.height/2 - 10;
     startSparkle();
+    if (bgMusic.paused) {
+      bgMusic.play();
+      musicBtn.textContent = "Zene szüneteltetése ⏸️";
+    }
   });
 
   document.addEventListener('click', (e) => {
-    if (e.target === btn) return;
-    emitterX = e.clientX;
-    emitterY = e.clientY;
+    if (e.target === btn || e.target === musicBtn) return;
+    emitterX = e.clientX; emitterY = e.clientY;
     startSparkle();
   });
 
@@ -309,43 +204,26 @@ createLights();
   }
 
   function frame(now) {
-    const dt = now - lastTime;
-    lastTime = now;
+    const dt = now - lastTime; lastTime = now;
     ctx.clearRect(0,0,canvas.width, canvas.height);
-
     if (emitting) {
       const count = 8 + Math.floor(Math.random() * 8);
-      for (let i=0;i<count;i++) {
+      for (let i=0; i<count; i++) {
         const s = new Spark(emitterX + (Math.random()-0.5)*8, emitterY + (Math.random()-0.5)*8);
-        s.vx += (Math.random()-0.5)*1.5;
-        s.vy += -Math.random()*2;
-        s.life = 350 + Math.random()*600;
+        s.vx += (Math.random()-0.5)*1.5; s.vy += -Math.random()*2; s.life = 350 + Math.random()*600;
         sparks.push(s);
       }
-      if (Math.random() < 0.15) {
-        const s2 = new Spark(emitterX, emitterY);
-        s2.size = 0.8 + Math.random()*1.8;
-        s2.vx *= 0.2;
-        s2.vy *= 0.2 - Math.random()*0.5;
-        s2.life = 120 + Math.random()*200;
-        sparks.push(s2);
-      }
     }
-
     for (let i = sparks.length-1; i >= 0; i--) {
-      const p = sparks[i];
-      p.update(dt);
-      p.draw(ctx);
-      if (p.isDead()) sparks.splice(i,1);
+      sparks[i].update(dt); sparks[i].draw(ctx);
+      if (sparks[i].isDead()) sparks.splice(i,1);
     }
-
     requestAnimationFrame(frame);
   }
-
   requestAnimationFrame(frame);
 })();
 </script>
-
 </body>
 </html>
+
 
