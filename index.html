@@ -64,9 +64,8 @@ h1 {
 .falling-item {
   position: fixed;
   top: -120px;
-  width: 50px;
+  width: 55px;
   height: auto;
-  border-radius: 8px;
   pointer-events: none;
   user-select: none;
   z-index: 60;
@@ -157,13 +156,13 @@ function createSnowflake() {
 setInterval(createSnowflake, 220);
 
 function createFallingImage() {
-  const images = ["karacsonyi.jpeg", "pipacs.jpg"];
+  const images = ["sorok.png", "pipacs.png"];
   const item = document.createElement("img");
   item.src = images[Math.floor(Math.random() * images.length)];
   item.classList.add("falling-item");
 
   item.style.left = Math.random() * Math.max(50, window.innerWidth - 60) + "px";
-  item.style.width = (40 + Math.random() * 25) + "px";
+  item.style.width = (45 + Math.random() * 25) + "px";
   document.body.appendChild(item);
 
   const fallDuration = 5000 + Math.random() * 4000;
@@ -348,4 +347,5 @@ createLights();
 
 </body>
 </html>
+
 
