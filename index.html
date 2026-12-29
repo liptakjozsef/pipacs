@@ -23,8 +23,8 @@ h1 { margin-top: 45px; font-size: 32px; color: #ffd700; text-shadow: 0 0 12px rg
 <h1>🎄 Boldog Új Évet! 🥂🎄</h1>
 <p class="uj-evi-szoveg">Egészségben, békében és örömökben gazdag boldog új esztendőt kívánunk!</p>
 <img class="fo-kep" src="boroshordo.png" alt="Újévi boroshordó">
-<div id="Ajka">--:--:--</div>
-
+<div id="Pápa">--:--:--</div>
+<img class="fo-kep" src="padragkut.jpg" alt="Padragkút">
 <audio id="bgMusic" src="babam.mp3" loop></audio>
 <button id="musicButton">Zene indítása 🎵</button>
 <button id="sparkleButton">Gyújtsd meg a csillagszórót ✨</button>
@@ -54,7 +54,7 @@ function ajkaClock() {
   if (minutes < 10) minutes = '0' + minutes;
   if (seconds < 10) seconds = '0' + seconds;
   document.body.style.background = '#' + hours + minutes + seconds;
-  document.getElementById('Ajka').innerHTML = 'Nyárád ' + hours + ':' + minutes + ':' + seconds;
+  document.getElementById('Ajka').innerHTML = 'Ajka ' + hours + ':' + minutes + ':' + seconds;
   setTimeout(ajkaClock, 1000);
 }
 ajkaClock();
@@ -81,7 +81,7 @@ setInterval(createSnowflake, 220);
 
 function createFallingImage() {
   const targyak = [
-    { fajl: "image_a.png", min: 55,  max: 80  },
+    { fajl: "image_a.png", min: 40,  max: 70  },
     { fajl: "pipacs.png",  min: 95,  max: 135 },
     { fajl: "beer.png",    min: 160, max: 220 },
     { fajl: "sor.png",     min: 140, max: 190 }
@@ -94,14 +94,14 @@ function createFallingImage() {
   item.style.width = (valasztott.min + Math.random() * (valasztott.max - valasztott.min)) + "px";
   document.body.appendChild(item);
 
-  const fallDuration = 5000 + Math.random() * 4000;
+  const fallDuration = 8000 + Math.random() * 2000;
   const spinDirection = Math.random() < 0.5 ? 1 : -1;
   let start = Date.now();
   function fall() {
     const progress = (Date.now() - start) / fallDuration;
     item.style.top = (-180 + progress * (window.innerHeight + 360)) + "px";
     const sway = Math.sin(progress * 4) * 25;
-    const rotate = progress * 90 * spinDirection;
+    const rotate = progress * 60 * spinDirection;
     item.style.transform = `translateX(${sway}px) rotate(${rotate}deg)`;
     if (progress < 1) requestAnimationFrame(fall);
     else item.remove();
@@ -109,9 +109,9 @@ function createFallingImage() {
   fall();
 }
 createFallingImage();
+setTimeout(createFallingImage, 200);
 setTimeout(createFallingImage, 500);
-setTimeout(createFallingImage, 1000);
-setInterval(createFallingImage, 1500);
+setInterval(createFallingImage, 800);
 
 function createLights() {
   const lightsContainer = document.createElement("div");
