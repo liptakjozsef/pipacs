@@ -54,7 +54,7 @@ function ajkaClock() {
   if (minutes < 10) minutes = '0' + minutes;
   if (seconds < 10) seconds = '0' + seconds;
   document.body.style.background = '#' + hours + minutes + seconds;
-  document.getElementById('Ajka').innerHTML = 'Ajka ' + hours + ':' + minutes + ':' + seconds;
+  document.getElementById('Pápa').innerHTML = 'Ajka ' + hours + ':' + minutes + ':' + seconds;
   setTimeout(ajkaClock, 1000);
 }
 ajkaClock();
