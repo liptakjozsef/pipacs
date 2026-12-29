@@ -156,7 +156,7 @@ function createSnowflake() {
 setInterval(createSnowflake, 220);
 
 function createFallingImage() {
-  const images = ["sorok.png", "pipacs.png"];
+  const images = ["sorok.png", "image_a.png"];
   const item = document.createElement("img");
   item.src = images[Math.floor(Math.random() * images.length)];
   item.classList.add("falling-item");
